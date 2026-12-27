@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowDay - Instagram Growth</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fa;color:#222;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#5425bd,#a044db);color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0;color:#eee}
+nav{display:flex;gap:8px;padding:13px;overflow:auto;background:white;position:sticky;top:0}
+nav button{border:0;padding:12px 15px;border-radius:10px;background:#eee;white-space:nowrap}
+nav button.active{background:#6945df;color:white}
+main{max-width:800px;margin:auto;padding:15px}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:18px;border-radius:16px;margin:12px 0;box-shadow:0 3px 12px #0000000a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:white;padding:17px;border-radius:15px}
+.stat h2{color:#6945df;margin:10px 0 0;font-size:25px}
+small{color:#777}
+.action{background:#6945df;color:white;border:0;padding:12px 18px;border-radius:10px;width:100%;margin-top:8px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font-size:15px}
+label{display:block;margin:14px 0}
+.task{accent-color:#6945df}
+.item{background:#f4f2fc;padding:12px;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🚀 GrowDay</h1>
+<p>Your Instagram Growth Partner</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('planner',this)">Planner</button>
+<button onclick="show('reels',this)">Reels</button>
+<button onclick="show('tools',this)">Growth Tools</button>
+<button onclick="show('connect',this)">Connect</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome, Vikas! 👋</h2>
+<p>Instagram: @thakur_.vikash</p>
+<small>Creator Account · Grow every day</small>
+</div>
+<div class="stats">
+<div class="stat"><small>Followers</small><h2>--</h2></div>
+<div class="stat"><small>Following</small><h2>--</h2></div>
+<div class="stat"><small>Profile Views</small><h2>--</h2></div>
+<div class="stat"><small>Reel Views</small><h2>--</h2></div>
+</div>
+<div class="card">
+<h3>🎯 Today's Tasks</h3>
+<label><input class="task" type="checkbox" onchange="progress()"> Post one quality reel</label>
+<label><input class="task" type="checkbox" onchange="progress()"> Reply to comments</label>
+<label><input class="task" type="checkbox" onchange="progress()"> Engage with followers</label>
+<label><input class="task" type="checkbox" onchange="progress()"> Plan tomorrow's content</label>
+<p id="progress">0/4 completed</p>
+</div>
+</section>
+
+<section id="planner">
+<div class="card">
+<h2>📅 Content Planner</h2>
+<input id="idea" placeholder="Enter your post or reel idea">
+<input id="date" type="date">
+<button class="action" onclick="addPlan()">Save Content Idea</button>
+<div id="plans"></div>
+</div>
+</section>
+
+<section id="reels">
+<div class="card">
+<h2>🎬 Reel Performance Tracker</h2>
+<input id="reelName" placeholder="Reel title">
+<input id="reelViews" type="number" placeholder="Views">
+<input id="reelLikes" type="number" placeholder="Likes">
+<button class="action" onclick="addReel()">Add Reel</button>
+<div id="reelList"></div>
+</div>
+</section>
+
+<section id="tools">
+<div class="card">
+<h2>💡 Caption Generator</h2>
+<textarea id="topic" placeholder="What is your reel about?"></textarea>
+<button class="action" onclick="caption()">Generate Caption</button>
+<div id="captionResult" class="item"></div>
+</div>
+<div class="card">
+<h2>#️⃣ Hashtag Ideas</h2>
+<input id="hashtagTopic" placeholder="Enter your niche or topic">
+<button class="action" onclick="hashtags()">Generate Hashtags</button>
+<div id="hashtagResult" class="item"></div>
+</div>
+</section>
+
+<section id="connect">
+<div class="card">
+<h2>📸 Instagram Connection</h2>
+<p>Connect official Instagram insights after Meta API setup.</p>
+<p><b>Account:</b> @thakur_.vikash</p>
+<p><small>Live followers, likes and views are not connected yet. This dashboard currently uses manual tracking.</small></p>
+<button class="action" onclick="alert('Official Meta API setup is pending. Never enter your Instagram password here.')">Instagram API Setup</button>
+</div>
+</section>
+</main>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function progress(){
+let n=document.querySelectorAll('.task:checked').length;
+document.getElementById('progress').innerText=n+'/4 completed';
+}
+function addPlan(){
+let idea=document.getElementById('idea').value.trim();
+let date=document.getElementById('date').value;
+if(!idea)return alert('Please enter an idea');
+let div=document.createElement('div');
+div.className='item';
+div.textContent=idea+' | '+date;
+document.getElementById('plans').appendChild(div);
+document.getElementById('idea').value='';
+}
+function addReel(){
+let name=document.getElementById('reelName').value.trim();
+let views=document.getElementById('reelViews').value||0;
+let likes=document.getElementById('reelLikes').value||0;
+if(!name)return alert('Enter reel title');
+let div=document.createElement('div');
+div.className='item';
+div.textContent=name+' — '+views+' views · '+likes+' likes';
+document.getElementById('reelList').appendChild(div);
+document.getElementById('reelName').value='';
+document.getElementById('reelViews').value='';
+document.getElementById('reelLikes').value='';
+}
+function caption(){
+let topic=document.getElementById('topic').value.trim();
+if(!topic)return alert('Enter your reel topic');
+document.getElementById('captionResult').textContent='✨ '+topic+'! Keep growing, keep shining. ❤️ Follow for more! #creator #reels #growth';
+}
+function hashtags(){
+let topic=document.getElementById('hashtagTopic').value.trim().replace(/\s+/g,'');
+if(!topic)return alert('Enter your topic');
+document.getElementById('hashtagResult').textContent='#'+topic+' #instagramcreator #reelsindia #contentcreator #reelitfeelit #explorepage #dailycontent #creatorcommunity';
+}
+</script>
+</body>
+</html>
